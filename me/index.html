@@ -80,7 +80,10 @@
 const API = 'https://tpjvspalsxdbutjqhovo.supabase.co', KEY = 'sb_publishable_Ql_qLrRQV5zc4cSZoZ0gOw_-qhPTvDv';
 const AD_CLIENT = 'ca-pub-5346858591786533', AD_SLOT = '0000000002';
 const PREVIEW = location.hash === '#preview' && window.parent !== window;
-const NAME = decodeURIComponent((location.search.slice(1).split('&')[0] || '').replace(/=.*$/, '')).toLowerCase();
+// Links look like /me/?u=name (older ones: /me/?name). Apps like Instagram add their own bits (fbclid, utm_…), in any order, so look for the name among them.
+const NAME = (() => { const q = new URLSearchParams(location.search); if(q.get('u')) return q.get('u').trim().toLowerCase();
+  for(const [k, v] of q) if(!v && /^[a-z0-9_-]{3,30}$/i.test(k) && !/^(utm_|fbclid$|igsh|gclid$|ttclid$|epik$)/i.test(k)) return k.toLowerCase();
+  return ''; })();
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
 
