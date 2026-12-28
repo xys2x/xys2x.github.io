@@ -168,6 +168,8 @@ function showAd(){ $('ad').hidden = false; const i = el('ins', 'adsbygoogle'); i
   (window.adsbygoogle = window.adsbygoogle || []).push({}); }
 
 if(PREVIEW){ document.documentElement.classList.add('pv'); window.renderPage = render; return; }
+{ // Cloudflare Web Analytics (visitor counter, no cookies); not in the editor's preview
+  const c = el('script'); c.type = 'module'; c.src = 'https://static.cloudflareinsights.com/beacon.min.js'; c.dataset.cfBeacon = '{"token": "1e15efd1121041e586e15922ea8256ab"}'; document.body.append(c); }
 if(!/^[a-z0-9][a-z0-9_-]{1,28}[a-z0-9]$/.test(NAME)){ message('One link for everything', 'Put all your links on one page and make it look like you. It’s free.', 'Make my page'); return; }
 fetch(API + '/rest/v1/rpc/get_link_page', { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ p_name:NAME }) })
   .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
