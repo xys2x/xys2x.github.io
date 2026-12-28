@@ -54,13 +54,19 @@
   html.pv{ scrollbar-width:none; } html.pv::-webkit-scrollbar{ display:none; }
   .preview .stk{ pointer-events:auto; cursor:grab; touch-action:none; }
   footer{ text-align:center; font-size:12.5px; padding:18px 16px 14px; }
-  footer a{ color:inherit; opacity:.8; margin:0 8px; }
+  footer a{ color:inherit; }
+  footer a.rep{ display:inline-block; padding:6px 10px; opacity:.8; }
+  /* own fixed colours, so it stands out on every theme */
+  footer a.own{ display:flex; width:fit-content; max-width:100%; margin:0 auto 8px; padding:13px 22px; align-items:center; gap:9px; background:#292217; color:#F5E3A3; border:2px solid #F5E3A3; border-radius:999px;
+    font:600 15px/1.25 'Inter', system-ui, sans-serif; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .15s; }
+  footer a.own b{ background:#FFD1DC; color:#5c2035; font-size:11.5px; padding:3px 9px; border-radius:999px; }
+  footer a.own:hover{ transform:translateY(-2px); }
   .ad{ padding:6px 8px 10px; text-align:center; background:#1c1a14; }
   .ad small{ display:block; font:9px 'IBM Plex Mono', monospace; letter-spacing:.12em; color:#a39c85; text-transform:uppercase; margin-bottom:4px; }
   .ad ins{ display:inline-block; width:320px; height:50px; }
   @media (min-width:760px){ .ad ins{ width:728px; height:90px; } }
   .msg{ padding-top:24vh; }
-  @media (prefers-reduced-motion:reduce){ .lk{ transition:none; } }
+  @media (prefers-reduced-motion:reduce){ .lk, footer a.own{ transition:none; } }
 </style>
 </head>
 <body>
@@ -150,9 +156,9 @@ function render(d){
     if(PREVIEW) dragSticker(e, x); page.append(e);
   });
   $('foot').hidden = false; $('foot').replaceChildren();
-  const m = el('a', '', 'Make your own page with inspocult'); m.href = '/inspocult/my-links.html'; m.target = '_blank';
+  const m = el('a', 'own', '✦ Make your own links page'); m.append(el('b', '', 'free')); m.href = '/inspocult/my-links.html'; m.target = '_blank';
   $('foot').append(m);
-  if(!PREVIEW){ const r = el('a', '', 'Report'); r.href = 'mailto:shopinspocult@gmail.com?subject=' + encodeURIComponent('Report page: ' + NAME); $('foot').append(r); document.title = (d.name ? String(d.name).slice(0, 60) : NAME) + ' · inspocult'; }
+  if(!PREVIEW){ const r = el('a', 'rep', 'Report'); r.href = 'mailto:shopinspocult@gmail.com?subject=' + encodeURIComponent('Report page: ' + NAME); $('foot').append(r); document.title = (d.name ? String(d.name).slice(0, 60) : NAME) + ' · inspocult'; }
   else { m.addEventListener('click', e => e.preventDefault()); window.scrollTo(0, keepY); }
 }
 function dragSticker(e, x){
